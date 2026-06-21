@@ -1,177 +1,96 @@
-<x-layouts.app>
-
-    <div id="ajuanModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-        <div class="fixed inset-0 bg-black/40 backdrop-blur-sm transition-opacity" onclick="closeAjuanModal()"></div>
-
-        <div class="flex min-h-screen items-center justify-center p-4 sm:p-6">
-            <div class="relative w-full max-w-4xl bg-white rounded-2xl border border-gray-200 shadow-xl overflow-hidden transform transition-all my-8 text-left animate-fade-in-up">
-
-                <div class="p-6 pb-4 border-b border-gray-200 flex justify-between items-center">
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-xl font-bold text-gray-700">Buat Ajuan Umum</h1>
-                        <span class="bg-[#1dc4c4] text-white rounded-full w-5 h-5 flex items-center justify-center text-sm font-bold leading-none pb-0.5">+</span>
-                    </div>
-                    <button type="button" onclick="closeAjuanModal()" class="text-gray-400 hover:text-gray-600 transition">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-                        </svg>
-                    </button>
-                </div>
-
-                <form action="{{ route('pengajuan.sukses') }}" method="POST" enctype="multipart/form-data" class="p-8 max-h-[calc(100vh-200px)] overflow-y-auto">
-                    @csrf
-
-                    <div class="mb-8">
-                        <h2 class="text-base font-bold text-gray-700 mb-3">Data Ajuan</h2>
-                        <hr class="border-gray-200 mb-6">
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
-                            <div>
-                                <label class="block text-[13px] font-medium text-gray-600 mb-2">Jenis Pengajuan</label>
-                                <select name="jenis_pengajuan" class="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 text-sm text-gray-400 focus:outline-none focus:border-[#1dc4c4] focus:ring-1 focus:ring-[#1dc4c4] transition">
-                                    <option value="">pilih jenis pengajuan</option>
-                                    <option value="Surat Undangan Keluar">Surat Undangan Keluar</option>
-                                    <option value="Proposal Delegasi Lomba">Proposal Delegasi Lomba</option>
-                                    <option value="Peminjaman Sarana Prasarana">Peminjaman Sarana Prasarana</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-[13px] font-medium text-gray-600 mb-2">Objek</label>
-                                <input type="text" name="objek" placeholder="masukkan objek pengajuan" class="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 text-sm text-gray-600 placeholder-gray-400 focus:outline-none focus:border-[#1dc4c4] focus:ring-1 focus:ring-[#1dc4c4] transition">
-                                <p class="text-[11px] text-gray-400 mt-1.5">Contoh: target undangan, fasilitas dipinjam, dll</p>
-                            </div>
-                            <div>
-                                <label class="block text-[13px] font-medium text-gray-600 mb-2">Kegiatan</label>
-                                <input type="text" name="kegiatan" placeholder="pilih jenis pengajuan" class="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 text-sm text-gray-600 placeholder-gray-400 focus:outline-none focus:border-[#1dc4c4] focus:ring-1 focus:ring-[#1dc4c4] transition">
-                                <p class="text-[11px] text-gray-400 mt-1.5">Contoh: Hari H, Rapat Perdana, Technical Meeting</p>
-                            </div>
-                            <div>
-                                <label class="block text-[13px] font-medium text-gray-600 mb-2">Keterangan Tambahan</label>
-                                <input type="text" name="keterangan_tambahan" placeholder="masukkan keterangan tambahan" class="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 text-sm text-gray-600 placeholder-gray-400 focus:outline-none focus:border-[#1dc4c4] focus:ring-1 focus:ring-[#1dc4c4] transition">
-                                <p class="text-[11px] text-gray-400 mt-1.5">Gunakan untuk menambahkan detail singkat lainnya jika perlu</p>
-                            </div>
-                            <div>
-                                <label class="block text-[13px] font-medium text-gray-600 mb-2">Program Kerja / Agenda</label>
-                                <select name="program_kerja" class="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 text-sm text-gray-400 focus:outline-none focus:border-[#1dc4c4] focus:ring-1 focus:ring-[#1dc4c4] transition">
-                                    <option value="">pilih program kerja / agenda</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-[13px] font-medium text-gray-600 mb-2">Contact Person</label>
-                                <input type="text" name="contact_person" placeholder="masukkan nomor contact person" class="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 text-sm text-gray-600 placeholder-gray-400 focus:outline-none focus:border-[#1dc4c4] focus:ring-1 focus:ring-[#1dc4c4] transition">
-                            </div>
-                            <div>
-                                <label class="block text-[13px] font-medium text-gray-600 mb-2">Organisasi Tujuan</label>
-                                <select name="organisasi_tujuan" class="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 text-sm text-gray-500 focus:outline-none focus:border-[#1dc4c4] focus:ring-1 focus:ring-[#1dc4c4] transition">
-                                    <option value="bem">BEM FASILKOM (Default)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-[13px] font-medium text-gray-600 mb-2">Unit Tujuan</label>
-                                <div class="relative">
-                                    <select name="unit_tujuan" class="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 text-sm text-gray-500 focus:outline-none focus:border-[#1dc4c4] focus:ring-1 focus:ring-[#1dc4c4] transition appearance-none">
-                                        <option value="bph">BPH (Default)</option>
-                                    </select>
-                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 gap-2">
-                                        <span class="w-2.5 h-2.5 rounded-full bg-red-400/90"></span>
-                                        <svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                        </svg>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="mb-4">
-                        <h2 class="text-base font-bold text-gray-700 mb-3">Upload File</h2>
-                        <hr class="border-gray-200 mb-6">
-
-                        <div>
-                            <label class="block text-[13px] font-medium text-gray-600 mb-2">Upload Ajuan</label>
-                            <div class="border border-gray-300 rounded-xl p-10 flex flex-col items-center justify-center bg-white cursor-pointer hover:bg-gray-50 transition">
-                                <svg class="w-6 h-6 text-gray-400 mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
-                                </svg>
-                                <p class="text-[13px] text-gray-400">upload atau geret file ke sini</p>
-                            </div>
-                            <p class="text-[11px] text-gray-400 text-center mt-3">Hanya PDF, DOCS, atau XLXS, maksimal 5MB</p>
-                        </div>
-                    </div>
-
-                    <div class="mt-8 pt-6 border-t border-gray-200 flex gap-4">
-                        <button type="button" onclick="closeAjuanModal()" class="flex-1 py-2.5 text-[13px] font-semibold text-gray-600 border border-gray-300 rounded-lg bg-white hover:bg-gray-50 transition text-center">
-                            Batal
-                        </button>
-                        <button type="submit" class="flex-1 py-2.5 text-[13px] font-semibold text-white bg-gradient-to-r from-[#1dc4c4] to-[#1cb0b0] rounded-lg hover:shadow-md transition">
-                            Simpan
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
+<x-layouts.app subtitle="Pengajuan Umum" title="Pengajuan Umum">
+    <div class="mb-4">
+        <h1 class="text-2xl font-bold text-gray-800">Pengajuan Umum</h1>
     </div>
 
-    <div class="flex justify-between items-center mb-6">
-        <h1 class="text-2xl font-bold text-gray-800">Pengajuan Umum</h1>
-        <button class="bg-[#f04444] hover:bg-red-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 shadow-sm transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+    <div
+        class="bg-[#f0fbfb] border border-[#d6f4f4] text-[#2c8a8a] px-4 py-3.5 rounded-xl mb-6 flex items-start sm:items-center justify-between text-sm">
+        <div class="flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-[#1eb7b7] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z">
+                </path>
             </svg>
-            Hapus
+            <span>Anda dapat <strong>melihat daftar ajuan umum</strong> yang masuk dan keluar, <strong>membuat ajuan
+                    baru</strong>, dan <strong>menindak lanjut ajuan</strong> yang masuk melalui menu ini.</span>
+        </div>
+        <button class="text-[#81c5c5] hover:text-[#2c8a8a] transition ml-4">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
         </button>
     </div>
 
-    <div class="bg-gradient-to-br from-[#165a5b] via-[#1c696a] to-[#204953] rounded-[28px] text-white mb-8 overflow-hidden shadow-sm">
-        <div class="grid grid-cols-4 border-b border-white/10">
-            <div class="p-6 border-r border-white/10">
-                <p class="text-xs font-medium text-teal-100/70 uppercase tracking-wider mb-1">Ajuan Berjalan</p>
+    <div class="bg-gradient-to-r from-[#175d5e] to-[#204953] rounded-[24px] text-white mb-8 overflow-hidden shadow-sm">
+        <div class="grid grid-cols-4 border-b border-white/20">
+            <div class="p-6 border-r border-white/20">
+                <p class="text-[13px] font-medium text-teal-100/80 mb-1">Ajuan Berjalan</p>
                 <h3 class="text-2xl font-bold">2 Ajuan</h3>
             </div>
-            <div class="p-6 border-r border-white/10">
-                <p class="text-xs font-medium text-teal-100/70 uppercase tracking-wider mb-1">Ajuan Direvisi</p>
+            <div class="p-6 border-r border-white/20">
+                <p class="text-[13px] font-medium text-teal-100/80 mb-1">Ajuan Direvisi</p>
                 <h3 class="text-2xl font-bold">1 Ajuan</h3>
             </div>
-            <div class="p-6 border-r border-white/10">
-                <p class="text-xs font-medium text-teal-100/70 uppercase tracking-wider mb-1">Ajuan Selesai</p>
+            <div class="p-6 border-r border-white/20">
+                <p class="text-[13px] font-medium text-teal-100/80 mb-1">Ajuan Selesai</p>
                 <h3 class="text-2xl font-bold">120 Ajuan</h3>
             </div>
             <div class="p-6">
-                <p class="text-xs font-medium text-teal-100/70 uppercase tracking-wider mb-1">Total Ajuan</p>
+                <p class="text-[13px] font-medium text-teal-100/80 mb-1">Total Ajuan</p>
                 <h3 class="text-2xl font-bold">122 Ajuan</h3>
             </div>
         </div>
 
-        <div class="grid grid-cols-2">
-            <button onclick="openAjuanModal()" class="p-10 border-r border-white/10 flex flex-col items-center justify-center hover:bg-white/5 transition group">
-                <div class="p-3 bg-white/10 rounded-2xl group-hover:scale-105 transition-transform mb-3">
-                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+        <div class="grid grid-cols-2 relative">
+            <button class="absolute top-4 right-4 text-white/50 hover:text-white transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                    </path>
+                </svg>
+            </button>
+
+            <button onclick="openAjuanModal('Internal')"
+                class="p-8 border-r border-white/20 flex flex-col items-center justify-center hover:bg-white/5 transition group">
+                <div class="mb-3 group-hover:-translate-y-1 transition-transform">
+                    <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                        </path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 13h4M12 11v4">
+                        </path>
                     </svg>
                 </div>
                 <h4 class="text-lg font-bold mb-1">Buat Ajuan Internal</h4>
-                <p class="text-xs text-teal-100/60 font-light">Untuk pengajuan internal organisasi</p>
+                <p class="text-[13px] text-teal-100/70 font-light">Untuk pengajuan internal organisasi</p>
             </button>
 
-            <button onclick="openAjuanModal()" class="p-10 flex flex-col items-center justify-center hover:bg-white/5 transition group">
-                <div class="p-3 bg-white/10 rounded-2xl group-hover:scale-105 transition-transform mb-3">
-                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+            <button onclick="openAjuanModal('Fakultas')"
+                class="p-8 flex flex-col items-center justify-center hover:bg-white/5 transition group">
+                <div class="mb-3 group-hover:-translate-y-1 transition-transform">
+                    <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4">
+                        </path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 12h3m-1.5-1.5v3">
+                        </path>
                     </svg>
                 </div>
                 <h4 class="text-lg font-bold mb-1">Buat Ajuan Fakultas</h4>
-                <p class="text-xs text-teal-100/60 font-light">Untuk pengajuan ke fakultas</p>
+                <p class="text-[13px] text-teal-100/70 font-light">Untuk pengajuan ke fakultas</p>
             </button>
         </div>
     </div>
 
     <div class="flex border-b border-gray-200 mb-6">
-        <button class="w-1/2 py-3 text-sm font-medium text-gray-400 text-center hover:text-gray-600">Semua</button>
-        <button class="w-1/2 py-3 text-sm font-semibold text-[#1eb7b7] border-b-2 border-[#1eb7b7] text-center">Keluar</button>
+        <button class="w-1/2 py-3 text-sm font-medium text-gray-400 text-center hover:text-gray-600">Ajuan
+            Masuk</button>
+        <button class="w-1/2 py-3 text-sm font-semibold text-[#1eb7b7] border-b-2 border-[#1eb7b7] text-center">Ajuan
+            Keluar</button>
     </div>
 
-    <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
-        <div class="flex gap-6 border-b border-gray-100 w-full md:w-auto">
+    <div class="flex flex-col md:flex-row justify-between items-center mb-5 gap-4">
+        <div class="flex gap-6 w-full md:w-auto px-2">
             <button class="py-2.5 text-sm font-semibold text-[#1eb7b7] border-b-2 border-[#1eb7b7]">Semua</button>
             <button class="py-2.5 text-sm font-medium text-gray-400 hover:text-gray-600">Berjalan</button>
             <button class="py-2.5 text-sm font-medium text-gray-400 hover:text-gray-600">Selesai</button>
@@ -181,91 +100,280 @@
             <div class="relative flex-1 md:w-64">
                 <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                     </svg>
                 </span>
-                <input type="text" placeholder="Cari..." class="w-full pl-9 pr-8 py-2 border border-gray-200 rounded-xl text-sm bg-white focus:outline-none focus:border-[#1eb7b7] text-gray-700">
+                <input type="text" placeholder="Cari..."
+                    class="w-full pl-9 pr-8 py-2 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:border-[#1eb7b7] text-gray-700">
+                <button class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
             </div>
 
-            <button class="px-4 py-2 border border-gray-200 bg-white rounded-xl text-xs font-semibold text-gray-600 flex items-center gap-2 hover:bg-gray-50 transition">
+            <button
+                class="px-4 py-2 border border-gray-200 bg-white rounded-lg text-[13px] font-medium text-gray-600 flex items-center gap-2 hover:bg-gray-50 transition">
                 Filter
-                <svg class="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </button>
+
+            <button
+                class="px-4 py-2 border border-gray-200 bg-white rounded-lg text-[13px] font-medium text-gray-600 flex items-center gap-2 hover:bg-gray-50 transition">
+                Sortir
+                <svg class="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
                 </svg>
             </button>
         </div>
     </div>
 
-    <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
-        <table class="w-full text-left border-collapse">
-            <thead>
-                <tr class="bg-white border-b border-gray-100 text-xs text-gray-400 font-semibold uppercase tracking-wider">
-                    <th class="py-4 px-6 w-12"><input type="checkbox" class="rounded border-gray-300 text-[#1eb7b7] focus:ring-[#1eb7b7]"></th>
-                    <th class="py-4 px-4 whitespace-nowrap">Tanggal Dibuat &uarr;</th>
-                    <th class="py-4 px-4 w-1/2">Nama Ajuan</th>
-                    <th class="py-4 px-4">Unit Tujuan</th>
-                    <th class="py-4 px-4">Status &uarr;</th>
-                    <th class="py-4 px-4 text-center">Aksi</th>
-                </tr>
-            </thead>
-            <tbody class="text-sm text-gray-700 divide-y divide-gray-50">
-                <tr class="hover:bg-gray-50/80 transition">
-                    <td class="py-3.5 px-6"><input type="checkbox" class="rounded border-gray-300 text-[#1eb7b7] focus:ring-[#1eb7b7]"></td>
-                    <td class="py-3.5 px-4 whitespace-nowrap">3 Sept 2025</td>
-                    <td class="py-3.5 px-4 font-medium text-gray-800">Surat Undangan BEM Rapat Akbar Ruang Seminar – MOSAIK 2025</td>
-                    <td class="py-3.5 px-4"><span class="border border-red-200 bg-red-50/30 text-red-500 text-xs px-3 py-0.5 font-medium rounded-full">BPH</span></td>
-                    <td class="py-3.5 px-4"><span class="border border-red-200 bg-red-50/30 text-red-500 text-xs px-3 py-0.5 font-medium rounded-full whitespace-nowrap">Verifikasi BPH</span></td>
-                    <td class="py-3.5 px-4">
-                        <div class="flex items-center justify-center gap-1.5">
-                            <button class="bg-[#1eb7b7] text-white p-1.5 rounded-full hover:bg-teal-600 transition">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-                                </svg>
-                            </button>
-                        </div>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-white border-b border-gray-100 text-[13px] text-gray-400 font-medium tracking-wide">
+                        <th class="py-4 px-6 w-12"><input type="checkbox"
+                                class="rounded border-gray-300 text-[#1eb7b7] focus:ring-[#1eb7b7]"></th>
+                        <th class="py-4 px-4 whitespace-nowrap">Tanggal Dibuat &uarr;</th>
+                        <th class="py-4 px-4 w-5/12">Nama Ajuan</th>
+                        <th class="py-4 px-4">Unit Tujuan</th>
+                        <th class="py-4 px-4">Status &uarr;</th>
+                        <th class="py-4 px-4 text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody class="text-[13px] text-gray-700 divide-y divide-gray-100">
+                    <tr class="hover:bg-gray-50/80 transition">
+                        <td class="py-3 px-6"><input type="checkbox"
+                                class="rounded border-gray-300 text-[#1eb7b7] focus:ring-[#1eb7b7]"></td>
+                        <td class="py-3 px-4 whitespace-nowrap">3 Sept 2025</td>
+                        <td class="py-3 px-4 font-medium text-gray-700">Surat Undangan BEM Rapat Akbar Ruang Seminar –
+                            MOSAIK 2025</td>
+                        <td class="py-3 px-4"><span
+                                class="border border-[#f28b82] text-[#e74c3c] bg-white text-[11px] px-2.5 py-0.5 font-medium rounded-full">BPH</span>
+                        </td>
+                        <td class="py-3 px-4"><span
+                                class="border border-[#f28b82] text-[#e74c3c] bg-white text-[11px] px-2.5 py-0.5 font-medium rounded-full whitespace-nowrap">Verifikasi
+                                BPH</span></td>
+                        <td class="py-3 px-4">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <button class="bg-[#1eb7b7] text-white p-1.5 rounded-full hover:bg-teal-600 transition"
+                                    title="Lihat">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                                        </path>
+                                    </svg>
+                                </button>
+                                <button
+                                    class="bg-[#facc15] text-white p-1.5 rounded-full hover:bg-yellow-500 transition"
+                                    title="Edit">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z">
+                                        </path>
+                                    </svg>
+                                </button>
+                                <button class="bg-[#f04444] text-white p-1.5 rounded-full hover:bg-red-600 transition"
+                                    title="Hapus">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                                        </path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr class="hover:bg-gray-50/80 transition">
+                        <td class="py-3 px-6"><input type="checkbox"
+                                class="rounded border-gray-300 text-[#1eb7b7] focus:ring-[#1eb7b7]"></td>
+                        <td class="py-3 px-4 whitespace-nowrap">2 Sept 2025</td>
+                        <td class="py-3 px-4 font-medium text-gray-700 flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-red-500 flex-shrink-0"></span>
+                            Peminjaman Fasilitas Fakultas Ruang Seminar Hari H - LKMM TD 2025
+                        </td>
+                        <td class="py-3 px-4"><span
+                                class="border border-[#f28b82] text-[#e74c3c] bg-white text-[11px] px-2.5 py-0.5 font-medium rounded-full">BPH</span>
+                        </td>
+                        <td class="py-3 px-4"><span
+                                class="border border-[#f28b82] text-[#e74c3c] bg-white text-[11px] px-2.5 py-0.5 font-medium rounded-full whitespace-nowrap">Revisi
+                                BPH</span></td>
+                        <td class="py-3 px-4">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <button
+                                    class="bg-[#1eb7b7] text-white p-1.5 rounded-full hover:bg-teal-600 transition"><svg
+                                        class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                                        </path>
+                                    </svg></button>
+                                <button
+                                    class="bg-[#facc15] text-white p-1.5 rounded-full hover:bg-yellow-500 transition"><svg
+                                        class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z">
+                                        </path>
+                                    </svg></button>
+                                <button
+                                    class="bg-[#f04444] text-white p-1.5 rounded-full hover:bg-red-600 transition"><svg
+                                        class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                                        </path>
+                                    </svg></button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr class="hover:bg-gray-50/80 transition">
+                        <td class="py-3 px-6"><input type="checkbox"
+                                class="rounded border-gray-300 text-[#1eb7b7] focus:ring-[#1eb7b7]"></td>
+                        <td class="py-3 px-4 whitespace-nowrap">22 Jul 2025</td>
+                        <td class="py-3 px-4 font-medium text-gray-700">Peminjaman Fasilitas Fakultas Rapat Akbar Ruang
+                            Seminar – MOSAIK 2025</td>
+                        <td class="py-3 px-4"><span
+                                class="border border-[#f28b82] text-[#e74c3c] bg-white text-[11px] px-2.5 py-0.5 font-medium rounded-full">BPH</span>
+                        </td>
+                        <td class="py-3 px-4"><span
+                                class="border border-gray-300 text-gray-500 bg-white text-[11px] px-2.5 py-0.5 font-medium rounded-full whitespace-nowrap">Selesai</span>
+                        </td>
+                        <td class="py-3 px-4">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <button
+                                    class="bg-[#1eb7b7] text-white p-1.5 rounded-full hover:bg-teal-600 transition"><svg
+                                        class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                                        </path>
+                                    </svg></button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr class="hover:bg-gray-50/80 transition border-b border-gray-100">
+                        <td class="py-3 px-6"><input type="checkbox"
+                                class="rounded border-gray-300 text-[#1eb7b7] focus:ring-[#1eb7b7]"></td>
+                        <td class="py-3 px-4 whitespace-nowrap">19 Jul 2025</td>
+                        <td class="py-3 px-4 font-medium text-gray-700">Surat Izin Kegiatan Wadek III Rapat Akbar Ruang
+                            Seminar – MOSAIK 2025</td>
+                        <td class="py-3 px-4"><span
+                                class="border border-[#f28b82] text-[#e74c3c] bg-white text-[11px] px-2.5 py-0.5 font-medium rounded-full">BPH</span>
+                        </td>
+                        <td class="py-3 px-4"><span
+                                class="border border-gray-300 text-gray-500 bg-white text-[11px] px-2.5 py-0.5 font-medium rounded-full whitespace-nowrap">Selesai</span>
+                        </td>
+                        <td class="py-3 px-4">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <button
+                                    class="bg-[#1eb7b7] text-white p-1.5 rounded-full hover:bg-teal-600 transition"><svg
+                                        class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                                        </path>
+                                    </svg></button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script>
-        function openAjuanModal() {
-            const modal = document.getElementById('ajuanModal');
-            modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden'; 
-        }
+    <div class="flex flex-col sm:flex-row items-center justify-between mt-6 text-[13px] text-gray-500">
+        <div class="mb-4 sm:mb-0">Menampilkan 1-15 dari 120 hasil</div>
+        <div class="flex items-center gap-1.5">
+            <button
+                class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 text-gray-400 hover:bg-gray-50 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+            </button>
+            <button
+                class="w-8 h-8 flex items-center justify-center rounded-lg border border-[#1eb7b7] text-[#1eb7b7] font-medium bg-teal-50/30">1</button>
+            <button
+                class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 hover:bg-gray-50 transition">2</button>
+            <button
+                class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 hover:bg-gray-50 transition">3</button>
+            <button
+                class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 hover:bg-gray-50 transition">4</button>
+            <button
+                class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 hover:bg-gray-50 transition">5</button>
+            <button
+                class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
 
-        function closeAjuanModal() {
-            const modal = document.getElementById('ajuanModal');
-            modal.classList.add('hidden');
-            document.body.style.overflow = ''; 
-        }
+    @include('pengajuan.modal.create')
+    @include('pengajuan.modal.success')
 
-        document.addEventListener("DOMContentLoaded", function() {
-            // Membaca session flash data sukses dari redirect Route::post
-            @if (session('success'))
-                Swal.fire({
-                    iconHtml: '<div class="w-16 h-16 rounded-full bg-green-50 flex items-center justify-center"><div class="w-12 h-12 rounded-full bg-gradient-to-br from-teal-400 to-green-500 flex items-center justify-center shadow-md"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg></div></div>',
-                    customClass: {
-                        icon: 'border-0',
-                        popup: 'rounded-2xl pb-6 px-4',
-                        title: 'text-xl font-bold text-gray-700 mt-2',
-                        htmlContainer: 'text-sm text-gray-500 mt-2 mb-4',
-                        confirmButton: 'w-full bg-gradient-to-r from-[#1dc4c4] to-[#22c55e] text-white font-semibold py-3 rounded-xl hover:shadow-lg transition duration-300'
-                    },
-                    title: 'Berhasil!',
-                    text: 'Selamat! tindakanmu berhasil dilakukan.',
-                    confirmButtonText: 'Oke',
-                    buttonsStyling: false,
-                    showCloseButton: false
-                }).then((result) => {
-                    // Membersihkan URL browser setelah sukses agar refresh tidak menumpuk notifikasi
-                    window.history.replaceState(null, null, '{{ route("pengajuan.index") }}');
-                });
-            @endif
-        });
-    </script>
+    @section('scripts')
+        <script>
+            function openAjuanModal(jenis = 'Umum') {
+                const modal = document.getElementById('ajuanModal');
+                const modalTitle = document.getElementById('modal-title-text');
+                if (modalTitle) modalTitle.innerText = `Buat Ajuan ${jenis}`;
+                if (modal) {
+                    modal.classList.remove('hidden');
+                    document.body.classList.add('overflow-hidden');
+                }
+            }
+
+            function closeAjuanModal() {
+                const modal = document.getElementById('ajuanModal');
+                if (modal) {
+                    modal.classList.add('hidden');
+                    document.body.classList.remove('overflow-hidden');
+                }
+            }
+
+            // 1. Fungsi saat tombol "Simpan" ditekan di modal input
+            function triggerSuccessModal() {
+                // Tutup modal input data terlebih dahulu
+                closeAjuanModal();
+
+                // Tampilkan modal sukses
+                const successModal = document.getElementById('successModal');
+                if (successModal) {
+                    successModal.classList.remove('hidden');
+                    document.body.classList.add('overflow-hidden');
+                }
+            }
+
+            // 2. Fungsi saat tombol "Oke" ditekan di modal sukses
+            function executeSubmitForm() {
+                const form = document.getElementById('formAjuan');
+                if (form) {
+                    form.submit(); // Form baru disubmit di sini
+                }
+            }
+        </script>
+    @endsection
+
 </x-layouts.app>
