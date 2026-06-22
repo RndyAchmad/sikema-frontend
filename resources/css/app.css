@@ -1,1 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
+
+@theme {
+    --font-sans: "Albert Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+body {
+    font-size: 16px;
+    line-height: 150%;
+}
+
+.type-display {
+    font-size: 48px;
+    line-height: 120%;
+}
+
+.type-heading-1 {
+    font-size: 38px;
+    line-height: 135%;
+}
+
+.type-heading-2 {
+    font-size: 28px;
+    line-height: 150%;
+}
+
+.type-heading-3,
+.text-4xl,
+.text-\[26px\],
+.text-2xl,
+.text-xl,
+.text-lg {
+    font-size: 24px;
+    line-height: 150%;
+}
+
+.type-body-1 {
+    font-size: 20px;
+    line-height: 150%;
+}
+
+.type-body-2 {
+    font-size: 18px;
+    line-height: 150%;
+}
+
+.type-body-3,
+.text-base {
+    font-size: 16px;
+    line-height: 150%;
+}
+
+.type-label-1,
+label,
+button,
+input,
+select,
+textarea,
+th,
+td,
+.text-sm,
+.text-xs,
+.text-\[17px\],
+.text-\[15px\],
+.text-\[13px\],
+.text-\[12px\],
+.text-\[11px\],
+.text-\[10px\],
+.text-\[9px\] {
+    font-size: 14px;
+    line-height: 150%;
+}
+
+.type-label-2 {
+    font-size: 12px;
+    line-height: 150%;
+}
+
+.type-label-3 {
+    font-size: 10px;
+    line-height: 150%;
+}

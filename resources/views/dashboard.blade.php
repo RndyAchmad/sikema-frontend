@@ -8,45 +8,45 @@
         class="overflow-hidden rounded-[28px] bg-gradient-to-br from-[#165a5b] via-[#1c696a] to-[#204953] text-white shadow-sm mb-10">
         <div class="grid grid-cols-4 border-b border-white/10">
             <div class="border-r border-white/10 p-8">
-                <p class="text-xs font-medium text-teal-100/70 uppercase tracking-wider">Program Kerja Berjalan</p>
-                <h2 class="mt-2 text-2xl font-bold">1 Program Kerja</h2>
+                <p class="text-xs text-teal-100/70">Program Kerja Berjalan</p>
+                <h2 class="mt-2 text-2xl ">1 Program Kerja</h2>
             </div>
             <div class="border-r border-white/10 p-8">
-                <p class="text-xs font-medium text-teal-100/70 uppercase tracking-wider">Program Kerja Selesai</p>
+                <p class="text-xs text-teal-100/70">Program Kerja Selesai</p>
                 <div class="mt-2 flex items-center gap-2">
-                    <h2 class="text-2xl font-bold">1 Program Kerja</h2>
+                    <h2 class="text-2xl ">1 Program Kerja</h2>
                     <span class="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-medium text-teal-100">50%</span>
                 </div>
             </div>
             <div class="border-r border-white/10 p-8">
-                <p class="text-xs font-medium text-teal-100/70 uppercase tracking-wider">Ajuan Berjalan</p>
-                <h2 class="mt-2 text-2xl font-bold">2 Ajuan</h2>
+                <p class="text-xs font-medium text-teal-100/70">Ajuan Berjalan</p>
+                <h2 class="mt-2 text-2xl ">2 Ajuan</h2>
             </div>
             <div class="p-8">
-                <p class="text-xs font-medium text-teal-100/70 uppercase tracking-wider">Ajuan Selesai</p>
-                <h2 class="mt-2 text-2xl font-bold">122 Ajuan</h2>
+                <p class="text-xs font-medium text-teal-100/70">Ajuan Selesai</p>
+                <h2 class="mt-2 text-2xl ">122 Ajuan</h2>
             </div>
         </div>
         <div class="grid grid-cols-4">
             <div class="border-r border-white/10 p-8">
-                <p class="text-xs font-medium text-teal-100/70 uppercase tracking-wider">Agenda Berjalan</p>
-                <h2 class="mt-2 text-2xl font-bold">0 Agenda</h2>
+                <p class="text-xs font-medium text-teal-100/70">Agenda Berjalan</p>
+                <h2 class="mt-2 text-2xl ">0 Agenda</h2>
             </div>
             <div class="border-r border-white/10 p-8">
-                <p class="text-xs font-medium text-teal-100/70 uppercase tracking-wider">Agenda Selesai</p>
+                <p class="text-xs font-medium text-teal-100/70">Agenda Selesai</p>
                 <div class="mt-2 flex items-center gap-2">
-                    <h2 class="text-2xl font-bold">0 Agenda</h2>
+                    <h2 class="text-2xl ">0 Agenda</h2>
                     <span class="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-medium text-teal-100">100%</span>
                 </div>
             </div>
             <div class="border-r border-white/10 p-8">
-                <p class="text-xs font-medium text-teal-100/70 uppercase tracking-wider">Anggaran Disetujui</p>
-                <h2 class="mt-2 text-2xl font-bold">Rp1.500.000,00</h2>
+                <p class="text-xs font-medium text-teal-100/70">Anggaran Disetujui</p>
+                <h2 class="mt-2 text-2xl ">Rp1.500.000,00</h2>
             </div>
             <div class="p-8">
-                <p class="text-xs font-medium text-teal-100/70 uppercase tracking-wider">Anggaran Disetor/Kembali</p>
+                <p class="text-xs font-medium text-teal-100/70">Anggaran Disetor/Kembali</p>
                 <div class="mt-2 flex items-center gap-2">
-                    <h2 class="text-2xl font-bold">Rp 100.000,00</h2>
+                    <h2 class="text-2xl ">Rp 100.000,00</h2>
                     <span
                         class="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-medium text-teal-100">Minus</span>
                 </div>
@@ -73,7 +73,7 @@
         <table class="w-full text-left border-collapse">
             <thead>
                 <tr
-                    class="bg-white border-b border-gray-100 text-xs text-gray-400 font-semibold uppercase tracking-wider">
+                    class="bg-white border-b border-gray-100 text-xs text-gray-400">
                     <th class="py-4 px-6 w-12"><input type="checkbox"
                             class="rounded border-gray-300 text-[#1eb7b7] focus:ring-[#1eb7b7]"></th>
                     <th class="py-4 px-4">Tanggal Dibuat &uarr;</th>

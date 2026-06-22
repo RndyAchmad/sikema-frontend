@@ -50,7 +50,7 @@
                 </svg>
             </button>
 
-            <button onclick="openAjuanModal('Internal')"
+            <button onclick="openAjuanModal('Umum')"
                 class="p-8 border-r border-white/20 flex flex-col items-center justify-center hover:bg-white/5 transition group">
                 <div class="mb-3 group-hover:-translate-y-1 transition-transform">
                     <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -65,7 +65,7 @@
                 <p class="text-[13px] text-teal-100/70 font-light">Untuk pengajuan internal organisasi</p>
             </button>
 
-            <button onclick="openAjuanModal('Fakultas')"
+            <button onclick=""
                 class="p-8 flex flex-col items-center justify-center hover:bg-white/5 transition group">
                 <div class="mb-3 group-hover:-translate-y-1 transition-transform">
                     <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -352,6 +352,76 @@
                     document.body.classList.remove('overflow-hidden');
                 }
             }
+
+            // Dropdown Logic Jenis Pengajuan
+            document.addEventListener('DOMContentLoaded', function() {
+                const trigger = document.getElementById('dropdownTrigger');
+                const menu = document.getElementById('dropdownMenu');
+                const selectedText = document.getElementById('dropdownSelectedText');
+                const hiddenInput = document.getElementById('jenis_pengajuan_input');
+                const searchInput = document.getElementById('dropdownSearch');
+                const clearSearchBtn = document.getElementById('clearSearch');
+                const listItems = document.querySelectorAll('#dropdownList li');
+                const addNewInput = document.getElementById('dropdownAddNew');
+
+                // Toggle Dropdown
+                trigger.addEventListener('click', () => {
+                    menu.classList.toggle('hidden');
+                });
+
+                // Close Dropdown when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!trigger.contains(e.target) && !menu.contains(e.target)) {
+                        menu.classList.add('hidden');
+                    }
+                });
+
+                // Function to set value
+                const setValue = (val) => {
+                    if (val.trim() !== '') {
+                        selectedText.textContent = val;
+                        selectedText.classList.remove('text-gray-400');
+                        selectedText.classList.add('text-gray-700');
+                        hiddenInput.value = val;
+                        menu.classList.add('hidden');
+                    }
+                };
+
+                // Handle Item Selection
+                listItems.forEach(item => {
+                    item.addEventListener('click', () => {
+                        setValue(item.getAttribute('data-value'));
+                        addNewInput.value = ''; // Clear 'add new' input
+                    });
+                });
+
+                // Handle Search Filter
+                searchInput.addEventListener('input', (e) => {
+                    const filter = e.target.value.toLowerCase();
+                    clearSearchBtn.classList.toggle('hidden', filter === '');
+
+                    listItems.forEach(item => {
+                        const text = item.textContent.toLowerCase();
+                        item.style.display = text.includes(filter) ? '' : 'none';
+                    });
+                });
+
+                // Clear Search
+                clearSearchBtn.addEventListener('click', () => {
+                    searchInput.value = '';
+                    clearSearchBtn.classList.add('hidden');
+                    listItems.forEach(item => item.style.display = '');
+                    searchInput.focus();
+                });
+
+                // Handle 'Tambahkan Baru' (Press Enter or trigger blur)
+                addNewInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault(); // Mencegah form tersubmit jika tekan enter
+                        setValue(e.target.value);
+                    }
+                });
+            });
 
             // 1. Fungsi saat tombol "Simpan" ditekan di modal input
             function triggerSuccessModal() {

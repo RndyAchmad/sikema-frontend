@@ -12,7 +12,7 @@
         </div>
 
         <div class="space-y-6 mt-10">
-            <h2 class="text-4xl font-semibold leading-[1.4] tracking-wide">
+            <h2 class="text-[34px] font-semibold leading-[1.4] tracking-wide">
                 Sistem Informasi Perizinan<br>
                 Mahasiswa Fakultas Ilmu<br>
                 Komputer UPN “Veteran” Jawa<br>

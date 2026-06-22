@@ -5,7 +5,7 @@
         <div class="flex items-center gap-3">
             <img src="https://upload.wikimedia.org/wikipedia/id/1/12/Logo_UPN_Veteran_Jawa_Timur.png" alt="Logo"
                 class="w-8 h-8 object-contain">
-            <span class="font-semibold text-gray-800 text-[17px] tracking-wide">PRIMA</span>
+            <span class="font-semibold text-gray-800 text-[20px] tracking-wide">PRIMA</span>
         </div>
         <button class="text-gray-400 hover:text-gray-600 transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">

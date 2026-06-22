@@ -37,13 +37,67 @@
                             <label class="block text-sm font-medium text-gray-700 mb-1">
                                 Jenis Pengajuan <span class="text-red-500">*</span>
                             </label>
-                            <select name="jenis_pengajuan"
-                                class="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 text-sm text-gray-400 focus:outline-none focus:border-[#14b8a6] focus:ring-1 focus:ring-[#14b8a6] transition-all">
-                                <option value="">pilih jenis pengajuan</option>
-                                <option value="Surat Undangan Keluar">Surat Undangan Keluar</option>
-                                <option value="Proposal Delegasi Lomba">Proposal Delegasi Lomba</option>
-                                <option value="Peminjaman Sarana Prasarana">Peminjaman Sarana Prasarana</option>
-                            </select>
+
+                            <div class="relative w-full" id="dropdownContainer">
+                                <input type="hidden" name="jenis_pengajuan" id="jenis_pengajuan_input" required>
+
+                                <div id="dropdownTrigger"
+                                    class="w-full flex justify-between items-center border border-gray-300 bg-white rounded-lg px-3 py-2.5 text-sm text-gray-400 focus:outline-none focus:border-[#14b8a6] focus:ring-1 focus:ring-[#14b8a6] transition-all cursor-pointer">
+                                    <span id="dropdownSelectedText">pilih jenis pengajuan</span>
+                                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor"
+                                        stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </div>
+
+                                <div id="dropdownMenu"
+                                    class="hidden absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-xl shadow-lg">
+
+                                    <div class="p-2 border-b border-gray-100 relative flex items-center">
+                                        <svg class="w-4 h-4 text-gray-400 absolute left-4" fill="none"
+                                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                        </svg>
+                                        <input type="text" id="dropdownSearch" placeholder="Cari..."
+                                            class="w-full pl-8 pr-8 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-gray-300 transition-all">
+                                        <button type="button" id="clearSearch"
+                                            class="absolute right-4 text-gray-400 hover:text-gray-600 hidden">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M6 18L18 6M6 6l12 12"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+
+                                    <ul id="dropdownList" class="max-h-48 overflow-y-auto py-2 text-sm text-gray-700">
+                                        <li class="px-4 py-2 hover:bg-gray-50 cursor-pointer transition-colors"
+                                            data-value="Surat Undangan">Surat Undangan</li>
+                                        <li class="px-4 py-2 hover:bg-gray-50 cursor-pointer transition-colors"
+                                            data-value="Surat Setor Dana">Surat Setor Dana</li>
+                                        <li class="px-4 py-2 hover:bg-gray-50 cursor-pointer transition-colors"
+                                            data-value="Surat Permohonan TTD Dekan">Surat Permohonan TTD Dekan</li>
+                                        <li class="px-4 py-2 hover:bg-gray-50 cursor-pointer transition-colors"
+                                            data-value="Surat Permohonan Dana">Surat Permohonan Dana</li>
+                                        <li class="px-4 py-2 hover:bg-gray-50 cursor-pointer transition-colors"
+                                            data-value="Surat Permohonan">Surat Permohonan</li>
+                                        <li class="px-4 py-2 hover:bg-gray-50 cursor-pointer transition-colors"
+                                            data-value="Surat Pengembalian Dana">Surat Pengembalian Dana</li>
+                                        <li class="px-4 py-2 hover:bg-gray-50 cursor-pointer transition-colors"
+                                            data-value="Surat Pengantar LPJ">Surat Pengantar LPJ</li>
+                                        <li class="px-4 py-2 hover:bg-gray-50 cursor-pointer transition-colors"
+                                            data-value="Surat Peminjaman Fasilitas">Surat Peminjaman Fasilitas</li>
+                                        <li class="px-4 py-2 hover:bg-gray-50 cursor-pointer transition-colors"
+                                            data-value="Surat Pelatihan TOT">Surat Pelatihan TOT</li>
+                                    </ul>
+
+                                    <div class="p-2 border-t border-gray-100 bg-gray-50/50 rounded-b-xl">
+                                        <input type="text" id="dropdownAddNew" placeholder="atau tambahkan baru..."
+                                            class="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-gray-300 transition-all">
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                         <div>
@@ -70,7 +124,8 @@
 
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">Keterangan Tambahan</label>
-                            <input type="text" name="keterangan_tambahan" placeholder="masukkan keterangan tambahan"
+                            <input type="text" name="keterangan_tambahan"
+                                placeholder="masukkan keterangan tambahan"
                                 class="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-[#14b8a6] focus:ring-1 focus:ring-[#14b8a6] transition-all">
                             <p class="text-xs text-gray-400 mt-1">Gunakan untuk menambahkan detail singkat lainnya jika
                                 perlu</p>
@@ -114,7 +169,8 @@
                                     <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
                                     <svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor"
                                         stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7">
+                                        </path>
                                     </svg>
                                 </div>
                             </div>
