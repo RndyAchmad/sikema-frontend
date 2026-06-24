@@ -90,10 +90,13 @@
     </div>
 
     <div class="flex flex-col md:flex-row justify-between items-center mb-5 gap-4">
-        <div class="flex gap-6 w-full md:w-auto px-2">
-            <button class="py-2.5 text-sm font-semibold text-[#1eb7b7] border-b-2 border-[#1eb7b7]">Semua</button>
-            <button class="py-2.5 text-sm font-medium text-gray-400 hover:text-gray-600">Berjalan</button>
-            <button class="py-2.5 text-sm font-medium text-gray-400 hover:text-gray-600">Selesai</button>
+        <div class="flex w-full flex-1 px-2 border-b border-gray-100">
+            <button
+                class="flex-1 py-2.5 text-center text-sm font-semibold text-[#1eb7b7] border-b-2 border-[#1eb7b7]">Semua</button>
+            <button
+                class="flex-1 py-2.5 text-center text-sm font-medium text-gray-400 hover:text-gray-600 border-b-2 border-transparent hover:border-gray-300 transition">Berjalan</button>
+            <button
+                class="flex-1 py-2.5 text-center text-sm font-medium text-gray-400 hover:text-gray-600 border-b-2 border-transparent hover:border-gray-300 transition">Selesai</button>
         </div>
 
         <div class="flex gap-3 w-full md:w-auto">
